@@ -13,6 +13,7 @@ def test_matches_platinum_and_pro_xt_coolers_regardless_of_hydro(monkeypatch):
         {'vendor_id': 0x1b1c, 'product_id': 0x0c17},  # H115i Platinum
         {'vendor_id': 0x1b1c, 'product_id': 0x0c29},  # H60i Pro XT
         {'vendor_id': 0x1b1c, 'product_id': 0x0c20},  # H100i Pro XT
+        {'vendor_id': 0x1b1c, 'product_id': 0x0c2d},  # H100i Pro XT (new revision)
         {'vendor_id': 0x1b1c, 'product_id': 0x0c21},  # H115i Pro XT
         {'vendor_id': 0x1b1c, 'product_id': 0x0c22},  # H150i Pro XT
     ]
@@ -43,10 +44,10 @@ def test_matches_platinum_and_pro_xt_coolers_regardless_of_hydro(monkeypatch):
     def find(match):
         return HydroPlatinum.find_supported_devices(match=match)
 
-    assert len(find('corsair hydro')) == 7
-    assert len(find('hydro')) == 7
-    assert len(find('corsair')) == 7
+    assert len(find('corsair hydro')) == 8
+    assert len(find('hydro')) == 8
+    assert len(find('corsair')) == 8
 
-    assert len(find('corsair hydro h100i')) == 3
-    assert len(find('hydro h100i')) == 3
-    assert len(find('corsair h100i')) == 3
+    assert len(find('corsair hydro h100i')) == 4
+    assert len(find('hydro h100i')) == 4
+    assert len(find('corsair h100i')) == 4

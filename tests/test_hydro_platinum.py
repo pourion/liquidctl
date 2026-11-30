@@ -88,6 +88,17 @@ class _MockHydroPlatinumDevice(MockHidapiDevice):
         return buf[:length]
 
 
+def test_probe_matches_new_revision_h100i_pro_xt():
+    handle = MockHidapiDevice(vendor_id=0x1b1c, product_id=0x0c2d)
+
+    devs = list(HydroPlatinum.probe(handle))
+
+    assert len(devs) == 1
+    assert devs[0].description == 'Corsair Hydro H100i Pro XT'
+    assert devs[0]._fan_names == ['fan1', 'fan2']
+    assert devs[0]._led_count == 16
+
+
 def test_sequence_numbers_are_correctly_generated():
     runtime_storage = MockRuntimeStorage(key_prefixes=['testing'])
     sequence = _sequence(runtime_storage)

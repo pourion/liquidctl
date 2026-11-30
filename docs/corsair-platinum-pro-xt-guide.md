@@ -3,6 +3,7 @@ _Driver API and source code available in [`liquidctl.driver.hydro_platinum`](../
 
 _Changed in 1.13.0: support added for the H100i and H150i Elite RGB models._<br>
 _Changed in 1.14.0: the H115i Elite RGB is now supported._<br>
+_Changed in git: the H100i Pro XT with USB product ID 0c2d (firmware 2.x) is now supported._<br>
 
 ## Initializing the device and setting the pump mode
 
@@ -18,6 +19,12 @@ Corsair Hydro H100i Platinum
 By default the pump mode will be set to `balanced`, but a different mode can be
 specified with `--pump-mode`.  The valid values for this option are `quiet`,
 `balanced` and `extreme`.
+
+On at least one H100i Pro XT (USB ID 0c2d) running firmware 2.0.6, the
+pump has been reported to slow down in balanced mode and to stop in
+extreme mode. The same behavior was observed with iCUE, so it does not
+appear to be caused by liquidctl; units on firmware 2.0.9 have reported
+normal pump speeds. See [issue #442](https://github.com/liquidctl/liquidctl/issues/442).
 
 ```
 # liquidctl initialize --pump-mode extreme
