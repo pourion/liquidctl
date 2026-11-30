@@ -3,7 +3,7 @@ _Driver API and source code available in [`liquidctl.driver.hydro_platinum`](../
 
 _Changed in 1.13.0: support added for the H100i and H150i Elite RGB models._<br>
 _Changed in 1.14.0: the H115i Elite RGB is now supported._<br>
-_Changed in git: the H100i Pro XT with USB product ID 0c2d (firmware 2.x) is now supported._<br>
+_Changed in git: Pro XT coolers with the newer USB product IDs 0c2d, 0c2e, 0c2f and 0c30 (firmware 2.x) are now supported._<br>
 
 ## Initializing the device and setting the pump mode
 

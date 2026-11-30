@@ -88,14 +88,20 @@ class _MockHydroPlatinumDevice(MockHidapiDevice):
         return buf[:length]
 
 
-def test_probe_matches_new_revision_h100i_pro_xt():
-    handle = MockHidapiDevice(vendor_id=0x1b1c, product_id=0x0c2d)
+@pytest.mark.parametrize('product_id,description,fan_names', [
+    (0x0c2d, 'Corsair Hydro H100i Pro XT', ['fan1', 'fan2']),
+    (0x0c2e, 'Corsair Hydro H115i Pro XT', ['fan1', 'fan2']),
+    (0x0c2f, 'Corsair Hydro H150i Pro XT', ['fan1', 'fan2', 'fan3']),
+    (0x0c30, 'Corsair Hydro H60i Pro XT', ['fan1', 'fan2']),
+])
+def test_probe_matches_new_revision_pro_xt(product_id, description, fan_names):
+    handle = MockHidapiDevice(vendor_id=0x1b1c, product_id=product_id)
 
     devs = list(HydroPlatinum.probe(handle))
 
     assert len(devs) == 1
-    assert devs[0].description == 'Corsair Hydro H100i Pro XT'
-    assert devs[0]._fan_names == ['fan1', 'fan2']
+    assert devs[0].description == description
+    assert devs[0]._fan_names == fan_names
     assert devs[0]._led_count == 16
 
 
